@@ -38,7 +38,7 @@ The game tests your memory by generating a sequence of colors that you must repe
 
 ## 🧠 How to Play
 
-1. Press any key to start the game.
+1. Press any key on a keyboard to start the game.
 2. Watch the highlighted color sequence.
 3. Repeat the sequence by clicking the buttons.
 4. Each level adds a new color to the sequence.
@@ -54,7 +54,6 @@ Simon-Says-Game/
 │── index.html
 │── style.css
 │── app.js
-│── screenshot.png
 └── README.md
 ````
 
@@ -120,13 +119,13 @@ Through this project, I practiced:
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/your-username/simon-says-game.git
+git clone https://github.com/IndiraKeerthana/Simon-Says-Game.git
 ```
 
 2. Open the project folder:
 
 ```bash
-cd simon-says-game
+cd Simon-Says-Game
 ```
 
 3. Open `index.html` in your browser.
@@ -149,5 +148,3 @@ Inspired by the classic **Simon Says** memory game.
 ## ⭐ Show Your Support
 
 If you liked this project, consider giving it a **star ⭐** on GitHub!
-
-
