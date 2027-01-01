@@ -1,0 +1,28 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const path = require("node:path");
+test("fourth color can occur; playback gates input and full sequence advances", () => {
+  const colors = ["yellow","red","purple","green"];
+  const buttons = colors.map(color=>({getAttribute:()=>color,classList:{add(){},remove(){}},addEventListener(_,fn){this.click=fn;}}));
+  const title={};
+  let start;
+  let now=0;
+  const timers=[];
+  const sandbox={document:{querySelector:s=>s==="h2"?title:buttons[colors.indexOf(s.slice(1))],querySelectorAll:()=>buttons,addEventListener(_,fn){start=fn;}},Math:Object.create(Math),setTimeout(fn,delay){timers.push({at:now+delay,fn});}};
+  sandbox.Math.random=()=>0.99;
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(__dirname,"app.js"),"utf8"),sandbox);
+  const evaluate=code=>vm.runInContext(code,sandbox);
+  const flush=()=>{while(timers.length){timers.sort((a,b)=>a.at-b.at);const t=timers.shift();now=t.at;t.fn();}};
+  buttons[0].click(); assert.equal(evaluate("userSeq.length"),0);
+  start(); assert.equal(evaluate("gameSeq[0]"),"green");
+  buttons[0].click(); assert.equal(evaluate("userSeq.length"),0);
+  flush(); buttons[3].click(); buttons[0].click();
+  assert.equal(evaluate("userSeq.length"),1);
+  flush(); assert.equal(evaluate("gameSeq.length"),2);
+  buttons[3].click(); buttons[3].click(); flush();
+  assert.equal(evaluate("level"),3);
+  buttons[0].click(); assert.equal(evaluate("started"),false);
+});
